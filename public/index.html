@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Smart Home | FreeRTOS</title><link rel="stylesheet" href="style.css"><script src="app.js" defer></script></head>
+<body><main class="shell">
+<header><div><p class="eyebrow">KOMPUTASI TERSEBAR / ESP32</p><h1>Smart Home Monitoring</h1><p class="muted">Suhu, hujan dan kendali atap otomatis</p></div><span id="connection" class="status" role="status">Menunggu ESP32</span></header>
+<p id="updated" class="muted">Belum ada data masuk.</p>
+<section class="cards" aria-label="Data sensor dan aktuator">
+<article><h2>Suhu ruangan</h2><strong id="suhu">—</strong><p>Sensor DHT11</p></article>
+<article><h2>Kelembapan</h2><strong id="kelembapan">—</strong><p>Sensor DHT11</p></article>
+<article><h2>Sensor hujan</h2><strong id="hujan">—</strong><p>MH-RD · Digital output</p></article>
+<article><h2>Kipas</h2><strong id="kipas">—</strong><p>Perintah relay K2</p></article>
+<article><h2>Atap</h2><strong id="atap">—</strong><p id="servo">Perintah sudut servo: —</p></article>
+<article><h2>Rata-rata suhu</h2><strong id="rata">—</strong><p id="samples">0 sampel valid</p></article>
+</section>
+<section class="panel"><div class="panel-heading"><div><h2>Riwayat suhu</h2><p>100 data terakhir · dihitung dan disimpan di laptop</p></div><span id="count" class="muted">0 data</span></div><canvas id="chart" role="img" aria-label="Grafik riwayat suhu"></canvas><p id="chartInfo" class="muted"></p></section>
+<section class="panel"><h2>Riwayat terbaru</h2><div class="table-wrap"><table><thead><tr><th>Waktu</th><th>ID</th><th>Suhu</th><th>Kelembapan</th><th>Hujan</th><th>Kipas</th><th>Servo</th></tr></thead><tbody id="history"></tbody></table></div></section>
+<footer>PE 1: ESP32 / FreeRTOS · PE 2: Laptop / REST API · Perintah aktuator bukan pengukuran fisik.</footer>
+</main></body></html>
